@@ -17,11 +17,6 @@
 	</parent>
 
 	<properties>
-		<!-- Vendored example application: the house ruleset was never applied to these sources. The per-module
-		gate sweep of 2026-12-10 measured 6765 findings in this module, dominated by LineLength, JavadocVariable,
-		JavadocMethod and DesignForExtension — i.e. documenting and final-ing somebody else's demo code, not
-		fixing ours. Shipped modules stay gated; dropping this property is a visible decision. -->
-		<checkstyle.skip>true</checkstyle.skip>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<java.version>1.8</java.version>
 		<hibernate-validator.version>9.1.0.Final</hibernate-validator.version>

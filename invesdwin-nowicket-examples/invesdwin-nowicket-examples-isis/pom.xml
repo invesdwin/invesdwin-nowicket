@@ -9,11 +9,6 @@
 	<packaging>war</packaging>
 
 	<properties>
-		<!-- Vendored example application: the house ruleset was never applied to these sources. The per-module
-		gate sweep of 2026-12-10 measured 149 findings in this module, dominated by LineLength, JavadocVariable,
-		JavadocMethod and DesignForExtension — i.e. documenting and final-ing somebody else's demo code, not
-		fixing ours. Shipped modules stay gated; dropping this property is a visible decision. -->
-		<checkstyle.skip>true</checkstyle.skip>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 		<version.compiler>1.8</version.compiler>
