@@ -145,6 +145,42 @@
 					<verbose>false</verbose>
 				</configuration>
 			</plugin>
+		<plugin>
+			<!-- No invsdwin parent here, so no pluginManagement: left unconfigured, checkstyle:check silently
+			grades sun_checks.xml on the plugin's own checkstyle 8.19 and skips test sources. Pin the same engine
+			and ruleset the bom pins, so this module is measured against the house conventions like every other. -->
+			<groupId>org.apache.maven.plugins</groupId>
+			<artifactId>maven-checkstyle-plugin</artifactId>
+			<version>3.1.0</version>
+			<dependencies>
+				<dependency>
+					<groupId>com.puppycrawl.tools</groupId>
+					<artifactId>checkstyle</artifactId>
+					<version>8.25</version>
+				</dependency>
+				<!-- The house ruleset references de.invesdwin.checkstyle.StackOverflowErrorIgnoringRegexpCheck,
+				so the config cannot load at all without this jar; 8.25 is pinned because the custom checks are
+				compiled against that API (newer engines fail with DetailAST class/interface was expected). -->
+				<dependency>
+					<groupId>de.invesdwin</groupId>
+					<artifactId>invesdwin-checkstyle-plugin</artifactId>
+					<version>1.0.4</version>
+				</dependency>
+			</dependencies>
+			<configuration>
+				<configLocation>${basedir}/.settings/checkstyle.config.xml</configLocation>
+				<propertyExpansion>config_loc=${basedir}/.settings</propertyExpansion>
+				<inputEncoding>UTF-8</inputEncoding>
+				<includeTestSourceDirectory>true</includeTestSourceDirectory>
+				<includeResources>false</includeResources>
+				<includeTestResources>false</includeTestResources>
+				<linkXRef>false</linkXRef>
+				<consoleOutput>true</consoleOutput>
+				<failsOnError>false</failsOnError>
+				<violationSeverity>error</violationSeverity>
+			</configuration>
+		</plugin>
+
 		</plugins>
 		<resources>
 			<resource>
