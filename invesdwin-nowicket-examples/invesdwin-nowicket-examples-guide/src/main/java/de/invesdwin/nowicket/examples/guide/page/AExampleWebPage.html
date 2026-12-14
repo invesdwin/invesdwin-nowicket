@@ -5,8 +5,22 @@
 <body>
 	<wicket:extend>
 		<div wicket:id="cookieConsent"></div>
-		<wicket:child>
-		</wicket:child>
+		<div class="guide-shell">
+			<aside class="guide-sidebar" aria-label="Documentation chapters">
+				<details class="guide-sidebar-details" open>
+					<summary class="guide-sidebar-heading">Documentation</summary>
+					<ul class="guide-sidebar-list">
+						<li wicket:id="sidebarChapters">
+							<a wicket:id="chapterLink" class="guide-sidebar-link"><span wicket:id="chapterLabel"></span></a>
+						</li>
+					</ul>
+				</details>
+			</aside>
+			<div class="guide-main">
+				<wicket:child>
+				</wicket:child>
+			</div>
+		</div>
 	</wicket:extend>
 </body>
 </html>

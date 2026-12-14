@@ -5,12 +5,17 @@ import java.util.List;
 
 import javax.annotation.concurrent.NotThreadSafe;
 
+import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.Component;
+import org.apache.wicket.Page;
 import org.apache.wicket.RestartResponseException;
 import org.apache.wicket.markup.head.CssHeaderItem;
 import org.apache.wicket.markup.head.IHeaderResponse;
+import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.link.AbstractLink;
+import org.apache.wicket.markup.html.link.BookmarkablePageLink;
+import org.apache.wicket.markup.repeater.RepeatingView;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
@@ -82,6 +87,37 @@ public abstract class AExampleWebPage extends AWebPage {
         super(model);
 
         add(new CookieConsent("cookieConsent", Model.of(URIs.asUri("https://invesdwin.de/privacypolicy.html"))));
+        addSidebarNav();
+    }
+
+    private void addSidebarNav() {
+        final RepeatingView chapters = new RepeatingView("sidebarChapters");
+        addSidebarChapter(chapters, IntroductionPage.class, "menu.introduction");
+        addSidebarChapter(chapters, ConceptPage.class, "menu.concept");
+        addSidebarChapter(chapters, WicketIntegrationPage.class, "menu.wicketintegration");
+        addSidebarChapter(chapters, FrameworkHistoryPage.class, "menu.frameworkhistory");
+        addSidebarChapter(chapters, InstallationPage.class, "menu.installation");
+        addSidebarChapter(chapters, TutorialStartPage.class, "menu.tutorialstart");
+        addSidebarChapter(chapters, DataTypesPage.class, "menu.datatypes");
+        addSidebarChapter(chapters, ValidationPage.class, "menu.validation");
+        addSidebarChapter(chapters, UserInterfaceFlowPage.class, "menu.userinterfaceflow");
+        addSidebarChapter(chapters, DynamicComponentsPage.class, "menu.dynamiccomponents");
+        addSidebarChapter(chapters, TagTransformationsPage.class, "menu.tagtransformations");
+        addSidebarChapter(chapters, ClosingWordsPage.class, "menu.closingwords");
+        add(chapters);
+    }
+
+    private void addSidebarChapter(final RepeatingView chapters, final Class<? extends Page> pageClass,
+            final String resourceKey) {
+        final WebMarkupContainer item = new WebMarkupContainer(chapters.newChildId());
+        final BookmarkablePageLink<Void> link = new BookmarkablePageLink<Void>("chapterLink", pageClass);
+        link.add(new Label("chapterLabel", new ResourceModel(resourceKey)));
+        if (getClass().equals(pageClass)) {
+            link.add(AttributeModifier.append("class", "is-active"));
+            link.add(AttributeModifier.replace("aria-current", "page"));
+        }
+        item.add(link);
+        chapters.add(item);
     }
 
     @Override

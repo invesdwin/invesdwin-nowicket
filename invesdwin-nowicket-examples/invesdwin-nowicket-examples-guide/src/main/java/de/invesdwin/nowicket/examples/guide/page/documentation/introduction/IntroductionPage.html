@@ -7,7 +7,6 @@
 <body>
 	<wicket:extend>
 		<form wicket:id="form">
-			<!-- <div wicket:id='feedback'></div>  -->
 			<div wicket:id="modal"></div>
 			<div class="guide-content">
 				<div class="guide-hero">
@@ -19,11 +18,8 @@
 					<p class="guide-hero-lead">
 						A <a target="_blank" rel="noopener noreferrer"
 							href="https://en.wikipedia.org/wiki/Naked_objects">naked
-							objects</a> framework for Wicket that enables developers to write
-						less boilerplate Wicket code during implementation of complex
-						websites. Without sacrificing the flexibility and control you are
-						used from Wicket. Improving productivity by a measurable factor
-						and making Wicket more fun.
+							objects</a> framework for Apache Wicket—write less boilerplate code
+						without sacrificing full HTML, CSS, and component control.
 					</p>
 					<div class="guide-hero-actions">
 						<a target="_blank" rel="noopener noreferrer"
@@ -34,203 +30,167 @@
 					</div>
 				</div>
 
-				<div class="guide-card">
-				<h2>Introduction</h2>
-				<hr />
-				<p>This project is built on top of other amazing open source frameworks:</p>
-				<ul>
-					<li><a target="_blank" rel="noopener noreferrer" href="https://wicket.apache.org/">wicket</a>
-						for its ability to reuse components while maintaining flexibility
-						and control</li>
-					<li><a target="_blank" rel="noopener noreferrer" href="https://getbootstrap.com/">Bootstrap</a>
-						for its superb layouting capabilities and responsive grid layout</li>
-					<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/l0rdn1kk0n/wicket-bootstrap">wicket-bootstrap</a>
-						for its amazing Bootstrap integration for components and
-						other goodies</li>
-					<li><a target="_blank" rel="noopener noreferrer"
-						href="https://github.com/invesdwin/invesdwin-norva">invesdwin-norva</a>
-						for a unified and naked objects aware reflection and visitor API</li>
-					<li><a target="_blank" rel="noopener noreferrer"
-						href="https://attic.apache.org/projects/jakarta-ecs.html">ecs</a>
-						and <a target="_blank" rel="noopener noreferrer" href="https://jsoup.org/">jsoup</a> for
-						their easy HTML generation, parsing and formatting APIs</li>
-					<li>Optional: <a target="_blank" rel="noopener noreferrer"
-						href="https://spring.io/projects/spring-security">spring-security</a>
-						and <a target="_blank" rel="noopener noreferrer" href="https://shiro.apache.org/">apache shiro</a> for their
-						almighty security capabilities and easy configurability
-					</li>
-				</ul>
-				<p>
-					In comparison to other naked objects frameworks, this is not a full
-					blown <a target="_blank" rel="noopener noreferrer"
-						href="https://en.wikipedia.org/wiki/Create,_read,_update_and_delete">CRUD</a>
-					framework:
-				</p>
-				<ul>
-					<li>It aims at being a lightweight web framework instead of
-						being a development platform. You still use your tools of choice
-						for dependency injection, container management, application
-						integration, persistence management, etc.</li>
-					<li>It does not abstract away Wicket or the HTML used with it,
-						but instead embraces it by doing the routine work for you,
-						allowing you to fully customize it to your layout and design
-						requirements. It allows you to do this directly in the HTML
-						instead of forcing you to use CSS for everything or some sort of
-						domain specific language or abstract API.</li>
-					<li>Same goes for the binding, instead of doing all the work
-						behind layers of walls, you can tap into any part of the binding
-						and provide your own components particularly where needed, as
-						needed.</li>
-					<li>It always allows you to do anything you are able to do
-						with Wicket. Following the <a target="_blank"
-						href="https://en.wikipedia.org/wiki/Pareto_principle">Pareto
-							principle</a>, this enables you to take control over those 20%
-						complex requirements while not having to waste time implementing
-						the standard 80% of requirements.
-					</li>
-					<li>It is also suitable for rapid prototyping of web
-						applications while not requiring you to throw away the prototype,
-						but instead just continuing work on it to make it a full
-						application.</li>
-				</ul>
-				<p style="font-size: medium">This framework also improves Wicket
-					development in a few other spots:</p>
-				<ul>
-					<li>By enforcing a clean use of the <a target="_blank"
-						href="https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller">MVC</a>
-						pattern in your code (Wicket still allows you to store state in
-						page classes or spread it over lots of micro models), you can
-						easily write automated unit tests for the logic of your models.
-						They control most of the functionality of your pages, can run
-						headless and can be tested easily with this framework. Only write
-						those brittle <a target="_blank" rel="noopener noreferrer" href="https://www.selenium.dev/">Selenium</a>
-						or <a target="_blank"
-						href="https://ci.apache.org/projects/wicket/guide/7.x/guide/testing.html">WicketTester</a>
-						tests where actually needed, but not to validate your logic of the
-						presentation layer. Instead do it typesafe and much more robust on
-						the models themselves.
-					</li>
-					<li>The browser back button support of Wicket is nice, but it
-						does not easily remember page state when reentering a page from a
-						bookmarkable link or other means of redirects in your application.
-						Also you can get lost in old page states easily when navigating in
-						the browser. This framework eases this by using a lightweight
-						session based page cache that lets it feel more like a <a
-						target="_blank"
-						href="https://en.wikipedia.org/wiki/Single-page_application">single
-							page application</a> when you want it to. Just override the hashCode
-						and equals methods in your models appropriate to your needs and
-						NoWicket will reuse pages and models where the same logical model
-						state is used (still allowing you to keep full control by deciding
-						otherwise in the onPageModelRefresh hook of your page).
-					</li>
-				</ul>
-
-				<hr>
-				<h3 style="text-align: center">Framework Slogan</h3>
-				<div wicket:id="frameworkSloganImgs" class="guide-slogan-box"></div>
-				<hr>
-
-				<p style="font-size: medium">Your typical development process
-					with this framework would be (as an elaborate example):</p>
-				<ol>
-					<li>Divide your desired page into a set of classes using the
-						naked objects pattern in your mind or design it using a class
-						diagram. You can even reuse existing transfer or persistence
-						classes without modifying them where appropriate (being able to
-						extend them from the outside using @BeanPathRedirect).<br /> <b>=&gt;
-							Your benefit: Your models reflect directly your UI both in naming
-							and in structure.</b>
-					</li>
-					<li>Write your models appropriately and choose the model
-						elements depending on the information that is to be visualized.
-						Also decide for each class if it should be a page or a panel (or
-						even both) by creating appropriate classes for those. Add complex
-						validation, tooltips, hiding, disabling, redirects, modals and
-						other presentation logic to your models.<br /> <b>=&gt; Your
-							benefit: Only one place that contains the important state
-							information.</b>
-					</li>
-					<li>Run the NoWicket HTML generator for your models to get
-						bootstrappified markup which normally takes a long time to write
-						down and do right for some components. <br /> <b>=&gt; Your
-							benefit: Write less HTML code yourself.</b>
-					</li>
-					<li>Refine the generated HTML manually by moving things where
-						you want them and visualize regularly in the browser to make
-						adjustments. You could also use a <a target="_blank"
-						href="https://en.wikipedia.org/wiki/WYSIWYG">WYSIWYG</a> editor
-						here. You can make full use of the bootstrap grid layout or remove
-						all of the tags and write your own classic table layout. <br /> <b>=&gt;
-							Your benefit: A lot less refactorings in Wicket code, since the
-							generated binding handles Wickets binding hierarchy
-							automatically.</b>
-					</li>
-					<li>Modify the generated properties files to name the
-						components as you want them, add some button icons or
-						internationalization to your pages. Note that all strings returned
-						from the model are internationalizable since you can also just
-						return keys for the properties files as desired. <br /> <b>=&gt;
-							Your benefit: No need to lookup Wicket IDs since they get
-							generated with texts from your models. Only change texts as
-							needed.</b>
-					</li>
-					<li>If you are missing some components, just add them to the
-						model and run the HTML generator again. It will merge the new
-						markup snippets into your existing HTML files without destroying
-						your manual changes in them. After they are in there, just move
-						them as well to where you want them. If you want to undo some of
-						your changes, just delete the desired tags to let them get
-						generated again. The generator always checks for the Wicket IDs
-						before generating anything. <br /> <b>=&gt; Your benefit: No
-							need to redo everything, instead merge changes.</b>
-					</li>
-					<li>If you are unhappy with some components, just change the
-						tags to transform them. For example:
-						<ul>
-							<li>convert a text input into a password input or a text
-								area</li>
-							<li>convert a select box into a radio input or set a size to
-								make it into a list</li>
-							<li>change a button into a link</li>
-							<li>convert a table into a ul for a ListView of panels</li>
-							<li>make a file upload input handle multiple files</li>
-						</ul> The framework aims to be flexible and intuitive with this. If the
-						automated binding does not support your desired changes, just
-						enhance the binding manually by adding a BindingInterceptor for
-						your special cases. Do the same for any components that are not
-						represented in your models and are thus unknown to the generated
-						binding. <br /> <b>=&gt; Your benefit: Only write binding
-							code for the components you have to.</b>
-					</li>
-					<li>Add complex features into your page or panels, utilizing
-						the element and component registry in the NoWicket HtmlContext.
-						This gives you access to the Wicket components and <a
-						target="_blank" href="https://github.com/invesdwin/invesdwin-norva">invesdwin-norva</a>
-						reflection elements that got generated. Or access the page model
-						directly to do some extended manual binding. For example handling
-						page parameters or the page lifecycle.<br /> <b>=&gt; Your
-							benefit: Full access to everything.</b>
-					</li>
-					<li>Last but not least, write some headless unit tests on your
-						models logic as desired.<br /> <b>=&gt; Your benefit: Stay
-							maintainable for future refactorings and have something to alert
-							on regressions.</b>
-					</li>
-				</ol>
-				<p style="font-size: medium">
-					If this got you interested, feel free to look at all the detailed
-					explanations and examples of this guide available via the <b>top
-						menu bar</b>, or just ...
-				</p>
-				<fieldset class="col-sm-12" style="text-align: center">
-					<div class="btn-group">
-						<button type="submit" class="btn btn-primary btn-lg"
-							wicket:id="readFirstChapter">continue reading the first
-							chapter</button>
-					</div>
-				</fieldset>
+				<div class="guide-pillars">
+					<article class="guide-pillar">
+						<span class="guide-section-eyebrow">01 &bull; Domain-First</span>
+						<h2>Pure Java Models</h2>
+						<p>Express UI behavior, validation, tooltips, and state directly in plain Java models—making logic headless and unit-testable.</p>
+					</article>
+					<article class="guide-pillar">
+						<span class="guide-section-eyebrow">02 &bull; Productivity</span>
+						<h2>Zero-Boilerplate Binding</h2>
+						<p>Automated binding and HTML generation eliminate 80% of repetitive Wicket plumbing while keeping hooks for custom components.</p>
+					</article>
+					<article class="guide-pillar">
+						<span class="guide-section-eyebrow">03 &bull; Flexibility</span>
+						<h2>Full HTML Control</h2>
+						<p>No abstract UI DSL: refine generated Bootstrap markup directly in HTML and transform tags without breaking bindings.</p>
+					</article>
 				</div>
+
+				<section class="guide-card">
+					<span class="guide-section-eyebrow">Comparison</span>
+					<h2>Why NoWicket Instead of Boilerplate Wicket or Rigid CRUD?</h2>
+					<table class="guide-matrix">
+						<thead>
+							<tr>
+								<th>Aspect</th>
+								<th>invesdwin-NoWicket</th>
+								<th>Traditional / CRUD Frameworks</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td><strong>HTML &amp; Layout</strong></td>
+								<td>Embraces plain HTML &amp; Bootstrap; customize layout directly</td>
+								<td>Abstracted behind DSLs or rigid auto-generated views</td>
+							</tr>
+							<tr>
+								<td><strong>Binding Control</strong></td>
+								<td>Tap into any <code>wicket:id</code> via <code>BindingInterceptor</code></td>
+								<td>All-or-nothing magic or verbose manual wiring</td>
+							</tr>
+							<tr>
+								<td><strong>Testing</strong></td>
+								<td>Type-safe, headless unit tests directly on Java models</td>
+								<td>Relies heavily on brittle browser / Selenium tests</td>
+							</tr>
+							<tr>
+								<td><strong>Page State &amp; Back Button</strong></td>
+								<td>Session page cache feels like a SPA while preserving bookmarkability</td>
+								<td>Lost state on redirects or stale page versions</td>
+							</tr>
+						</tbody>
+					</table>
+				</section>
+
+				<section class="guide-card">
+					<span class="guide-section-eyebrow">Foundations</span>
+					<h2>Built on Proven Open-Source Frameworks</h2>
+					<div class="guide-stack-grid">
+						<div class="guide-stack-item">
+							<strong><a target="_blank" rel="noopener noreferrer" href="https://wicket.apache.org/">Apache Wicket</a></strong>
+							Component reuse with full flexibility and type-safe Java control.
+						</div>
+						<div class="guide-stack-item">
+							<strong><a target="_blank" rel="noopener noreferrer" href="https://getbootstrap.com/">Bootstrap</a> &amp; <a target="_blank" rel="noopener noreferrer" href="https://github.com/l0rdn1kk0n/wicket-bootstrap">wicket-bootstrap</a></strong>
+							Responsive grid layout and Bootstrap component integration.
+						</div>
+						<div class="guide-stack-item">
+							<strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/invesdwin/invesdwin-norva">invesdwin-norva</a></strong>
+							Unified, naked-objects-aware reflection and visitor API.
+						</div>
+						<div class="guide-stack-item">
+							<strong><a target="_blank" rel="noopener noreferrer" href="https://jsoup.org/">jsoup</a> &amp; <a target="_blank" rel="noopener noreferrer" href="https://attic.apache.org/projects/jakarta-ecs.html">ecs</a></strong>
+							HTML generation, parsing, and formatting APIs.
+						</div>
+						<div class="guide-stack-item">
+							<strong><a target="_blank" rel="noopener noreferrer" href="https://spring.io/projects/spring-security">Spring Security</a> / <a target="_blank" rel="noopener noreferrer" href="https://shiro.apache.org/">Apache Shiro</a></strong>
+							Optional role-based security and authentication integration.
+						</div>
+						<div class="guide-stack-item">
+							<strong><a target="_blank" rel="noopener noreferrer" href="https://www.selenium.dev/">Selenium</a> &amp; WicketTester</strong>
+							Reserve end-to-end UI tests for where they truly matter.
+						</div>
+					</div>
+				</section>
+
+				<section class="guide-card">
+					<span class="guide-section-eyebrow">Workflow</span>
+					<h2>9-Step Development Process</h2>
+					<ol class="guide-stepper">
+						<li class="guide-step">
+							<span class="guide-step-num">01</span>
+							<h3 class="guide-step-title">Design Domain &amp; Page Classes</h3>
+							<p class="guide-step-desc">Model your UI as plain Java classes or reuse existing transfer/persistence classes via <code>@BeanPathRedirect</code>.</p>
+							<span class="guide-step-benefit">Benefit: Models reflect your UI in naming and structure.</span>
+						</li>
+						<li class="guide-step">
+							<span class="guide-step-num">02</span>
+							<h3 class="guide-step-title">Add Presentation Logic to Models</h3>
+							<p class="guide-step-desc">Define validation, tooltips, visibility, disabling, modals, and redirects directly on model elements.</p>
+							<span class="guide-step-benefit">Benefit: Single source of truth for page state.</span>
+						</li>
+						<li class="guide-step">
+							<span class="guide-step-num">03</span>
+							<h3 class="guide-step-title">Generate Bootstrap HTML</h3>
+							<p class="guide-step-desc">Run the NoWicket HTML generator to scaffold clean Bootstrap markup from your Java models.</p>
+							<span class="guide-step-benefit">Benefit: Write far less boilerplate HTML yourself.</span>
+						</li>
+						<li class="guide-step">
+							<span class="guide-step-num">04</span>
+							<h3 class="guide-step-title">Refine Markup Visually</h3>
+							<p class="guide-step-desc">Arrange elements directly in HTML using Bootstrap grids or custom markup while preserving <code>wicket:id</code> bindings.</p>
+							<span class="guide-step-benefit">Benefit: Far fewer Wicket refactorings.</span>
+						</li>
+						<li class="guide-step">
+							<span class="guide-step-num">05</span>
+							<h3 class="guide-step-title">Customize Labels &amp; i18n</h3>
+							<p class="guide-step-desc">Adjust labels, button icons, and translations in generated <code>.properties</code> files.</p>
+							<span class="guide-step-benefit">Benefit: No manual Wicket ID lookups needed.</span>
+						</li>
+						<li class="guide-step">
+							<span class="guide-step-num">06</span>
+							<h3 class="guide-step-title">Iterate &amp; Merge Safely</h3>
+							<p class="guide-step-desc">Re-run the generator after adding fields—it merges new tags without overwriting your manual HTML changes.</p>
+							<span class="guide-step-benefit">Benefit: Incremental updates without losing layout work.</span>
+						</li>
+						<li class="guide-step">
+							<span class="guide-step-num">07</span>
+							<h3 class="guide-step-title">Transform Tags or Intercept Binding</h3>
+							<p class="guide-step-desc">Swap HTML tags (e.g., input to textarea, button to link, table to list) or hook a <code>BindingInterceptor</code> for special cases.</p>
+							<span class="guide-step-benefit">Benefit: Only write custom binding code where needed.</span>
+						</li>
+						<li class="guide-step">
+							<span class="guide-step-num">08</span>
+							<h3 class="guide-step-title">Extend via HtmlContext</h3>
+							<p class="guide-step-desc">Access generated Wicket components and <a target="_blank" rel="noopener noreferrer" href="https://github.com/invesdwin/invesdwin-norva">invesdwin-norva</a> metadata for page parameters or lifecycle hooks.</p>
+							<span class="guide-step-benefit">Benefit: Full access to Wicket under the hood.</span>
+						</li>
+						<li class="guide-step">
+							<span class="guide-step-num">09</span>
+							<h3 class="guide-step-title">Write Headless Model Unit Tests</h3>
+							<p class="guide-step-desc">Test page behavior directly against Java models without booting a servlet container.</p>
+							<span class="guide-step-benefit">Benefit: Fast regression alerts and maintainable code.</span>
+						</li>
+					</ol>
+				</section>
+
+				<section class="guide-card">
+					<span class="guide-section-eyebrow">Showcase</span>
+					<h2>Framework Slogan</h2>
+					<div wicket:id="frameworkSloganImgs" class="guide-slogan-box"></div>
+				</section>
+
+				<section class="guide-card" style="text-align: center">
+					<span class="guide-section-eyebrow">Next Step</span>
+					<h2>Ready to Dive Into the Architecture?</h2>
+					<p class="mb-3">Explore the full guide using the chapter sidebar on the left, or jump straight into Chapter 1:</p>
+					<fieldset class="col-sm-12">
+						<button type="submit" class="btn btn-primary btn-lg"
+							wicket:id="readFirstChapter">Continue Reading: Chapter 1 (Concept) &rarr;</button>
+					</fieldset>
+				</section>
 			</div>
 		</form>
 	</wicket:extend>
