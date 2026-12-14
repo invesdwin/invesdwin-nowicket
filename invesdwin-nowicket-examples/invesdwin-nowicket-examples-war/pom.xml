@@ -156,7 +156,7 @@
 				<dependency>
 					<groupId>com.puppycrawl.tools</groupId>
 					<artifactId>checkstyle</artifactId>
-					<version>8.25</version>
+					<version>8.29</version>
 				</dependency>
 				<!-- The house ruleset references de.invesdwin.checkstyle.StackOverflowErrorIgnoringRegexpCheck,
 				so the config cannot load at all without this jar; 8.25 is pinned because the custom checks are
