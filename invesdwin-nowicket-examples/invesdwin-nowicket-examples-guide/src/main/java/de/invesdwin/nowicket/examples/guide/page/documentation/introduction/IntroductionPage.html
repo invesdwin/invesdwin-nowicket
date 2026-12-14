@@ -9,18 +9,14 @@
 		<form wicket:id="form">
 			<!-- <div wicket:id='feedback'></div>  -->
 			<div wicket:id="modal"></div>
-			<div class="bg-light p-5 rounded-lg">
-				<div style="text-align: center">
-					<legend>
-						<h1 style="white-space: nowrap">
-							<span class=".d-none .d-sm-block">invesdwin-</span><b>No<img
-								style="margin-top: -10px" wicket:id="logoLargeImg"></img>icket
-							</b>
-						</h1>
-					</legend>
-					<hr />
-					<p>
-						A <a target="_blank"
+			<div class="guide-content">
+				<div class="guide-hero">
+					<div class="guide-hero-brand">
+						<img class="guide-hero-logo" alt="invesdwin-NoWicket logo" wicket:id="logoLargeImg" />
+						<h1 class="guide-hero-title">invesdwin-NoWicket</h1>
+					</div>
+					<p class="guide-hero-lead">
+						A <a target="_blank" rel="noopener noreferrer"
 							href="https://en.wikipedia.org/wiki/Naked_objects">naked
 							objects</a> framework for Wicket that enables developers to write
 						less boilerplate Wicket code during implementation of complex
@@ -28,70 +24,43 @@
 						used from Wicket. Improving productivity by a measurable factor
 						and making Wicket more fun.
 					</p>
-					<br />
-					<p>
-						<a target="_blank"
+					<div class="guide-hero-actions">
+						<a target="_blank" rel="noopener noreferrer"
 							href="https://github.com/invesdwin/invesdwin-nowicket/"
-							class="btn btn-info btn-lg">View Project on GitHub</a>
-					</p>
-					<div class="row">
-						<div class="col-lg-4 offset-lg-8"></div>
-					</div>
-					<div class="row">
-						<div class="col-lg-12">
-							<br /> <br />
-						</div>
-					</div>
-					<div class="row">
-						<div class="col-lg-12">
-							<iframe
-								src="https://ghbtns.com/github-btn.html?user=subes&amp;repo=invesdwin-nowicket&amp;type=watch&amp;count=true&amp;size=large"
-								allowtransparency="true" frameborder="0" scrolling="0"
-								width="170" height="30"></iframe>
-							<iframe
-								src="https://ghbtns.com/github-btn.html?user=subes&amp;repo=invesdwin-nowicket&amp;type=fork&amp;count=true&amp;size=large"
-								allowtransparency="true" frameborder="0" scrolling="0"
-								width="160" height="30"></iframe>
-							<iframe
-								src="https://ghbtns.com/github-btn.html?user=subes&amp;type=follow&amp;count=true&amp;size=large"
-								allowtransparency="true" frameborder="0" scrolling="0"
-								width="230" height="30"></iframe>
-						</div>
+							class="btn btn-primary btn-lg">View Project on GitHub</a>
+						<a href="https://invesdwin.de/"
+							class="btn btn-outline-light btn-lg">invesdwin.de Hub</a>
 					</div>
 				</div>
-				<br /> <br />
-				<legend>
-					<h2>Introduction</h2>
-				</legend>
+
+				<h2>Introduction</h2>
 				<hr />
-				<p style="font-size: medium">This project is built on top of
-					other amazing open source frameworks:</p>
+				<p>This project is built on top of other amazing open source frameworks:</p>
 				<ul>
-					<li><a target="_blank" href="http://wicket.apache.org/">wicket</a>
+					<li><a target="_blank" rel="noopener noreferrer" href="https://wicket.apache.org/">wicket</a>
 						for its ability to reuse components while maintaining flexibility
 						and control</li>
-					<li><a target="_blank" href="http://getbootstrap.com/">twitter-bootstrap</a>
+					<li><a target="_blank" rel="noopener noreferrer" href="https://getbootstrap.com/">Bootstrap</a>
 						for its superb layouting capabilities and responsive grid layout</li>
-					<li><a target="_blank" href="http://wb.agilecoders.de/">wicket-bootstrap</a>
-						for its amazing twitter-bootstrap integration for components and
+					<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/l0rdn1kk0n/wicket-bootstrap">wicket-bootstrap</a>
+						for its amazing Bootstrap integration for components and
 						other goodies</li>
-					<li><a target="_blank"
+					<li><a target="_blank" rel="noopener noreferrer"
 						href="https://github.com/invesdwin/invesdwin-norva">invesdwin-norva</a>
 						for a unified and naked objects aware reflection and visitor API</li>
-					<li><a target="_blank"
-						href="http://attic.apache.org/projects/jakarta-ecs.html">ecs</a>
-						and <a target="_blank" href="http://jsoup.org/">jsoup</a> for
+					<li><a target="_blank" rel="noopener noreferrer"
+						href="https://attic.apache.org/projects/jakarta-ecs.html">ecs</a>
+						and <a target="_blank" rel="noopener noreferrer" href="https://jsoup.org/">jsoup</a> for
 						their easy HTML generation, parsing and formatting APIs</li>
-					<li>Optional: <a target="_blank"
-						href="http://projects.spring.io/spring-security/">spring-security</a>
-						and <a href="http://shiro.apache.org/">apache shiro</a> for their
+					<li>Optional: <a target="_blank" rel="noopener noreferrer"
+						href="https://spring.io/projects/spring-security">spring-security</a>
+						and <a target="_blank" rel="noopener noreferrer" href="https://shiro.apache.org/">apache shiro</a> for their
 						almighty security capabilities and easy configurability
 					</li>
 				</ul>
-				<p></p>
-				<p style="font-size: medium">
+				<p>
 					In comparison to other naked objects frameworks, this is not a full
-					blown <a target="_blank"
+					blown <a target="_blank" rel="noopener noreferrer"
 						href="https://en.wikipedia.org/wiki/Create,_read,_update_and_delete">CRUD</a>
 					framework:
 				</p>
@@ -132,7 +101,7 @@
 						easily write automated unit tests for the logic of your models.
 						They control most of the functionality of your pages, can run
 						headless and can be tested easily with this framework. Only write
-						those brittle <a target="_blank" href="http://www.seleniumhq.org/">Selenium</a>
+						those brittle <a target="_blank" rel="noopener noreferrer" href="https://www.selenium.dev/">Selenium</a>
 						or <a target="_blank"
 						href="https://ci.apache.org/projects/wicket/guide/7.x/guide/testing.html">WicketTester</a>
 						tests where actually needed, but not to validate your logic of the
@@ -156,9 +125,8 @@
 				</ul>
 
 				<hr>
-				<h4 style="text-align: center">Framework Slogan</h4>
-				<div wicket:id="frameworkSloganImgs"
-					style="border: solid 1px; background: white; text-align: center; margin-left: 17.5%; width: 65%"></div>
+				<h3 style="text-align: center">Framework Slogan</h3>
+				<div wicket:id="frameworkSloganImgs" class="guide-slogan-box"></div>
 				<hr>
 
 				<p style="font-size: medium">Your typical development process

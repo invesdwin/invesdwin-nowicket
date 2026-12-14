@@ -7,6 +7,8 @@ import javax.annotation.concurrent.NotThreadSafe;
 
 import org.apache.wicket.Component;
 import org.apache.wicket.RestartResponseException;
+import org.apache.wicket.markup.head.CssHeaderItem;
+import org.apache.wicket.markup.head.IHeaderResponse;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.link.AbstractLink;
 import org.apache.wicket.model.IModel;
@@ -70,6 +72,8 @@ public abstract class AExampleWebPage extends AWebPage {
     private static final String PAGE_PARAM_THEME = "theme";
     private static final String TITLE = "invesdwin-NoWicket";
     private static final ResourceReference LOGO = new PackageResourceReference(AExampleWebPage.class, "logo.png");
+    private static final ResourceReference GUIDE_CSS = new PackageResourceReference(AExampleWebPage.class,
+            "guide.css");
 
     private static final org.apache.logging.log4j.Logger LOG = org.apache.logging.log4j.LogManager
             .getLogger(AExampleWebPage.class);
@@ -77,7 +81,13 @@ public abstract class AExampleWebPage extends AWebPage {
     public AExampleWebPage(final IModel<?> model) {
         super(model);
 
-        add(new CookieConsent("cookieConsent", Model.of(URIs.asUri("http://invesdwin.de/privacypolicy.html"))));
+        add(new CookieConsent("cookieConsent", Model.of(URIs.asUri("https://invesdwin.de/privacypolicy.html"))));
+    }
+
+    @Override
+    public void renderHead(final IHeaderResponse response) {
+        super.renderHead(response);
+        response.render(CssHeaderItem.forReference(GUIDE_CSS));
     }
 
     @Override

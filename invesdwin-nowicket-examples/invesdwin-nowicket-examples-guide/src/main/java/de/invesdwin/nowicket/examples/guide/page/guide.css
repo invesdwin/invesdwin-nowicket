@@ -1,0 +1,87 @@
+.guide-hero {
+  background: radial-gradient(circle at 50% 0%, #240842 0%, #110022 72%);
+  color: #e8ddf5;
+  border-radius: 0.75rem;
+  padding: 3rem 1.75rem;
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.guide-hero-brand {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.guide-hero-logo {
+  max-height: 52px;
+  width: auto;
+  height: auto;
+  display: block;
+}
+
+.guide-hero-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #e8ddf5;
+}
+
+.guide-hero-lead {
+  max-width: 720px;
+  margin: 0 auto 1.5rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #cbb7e6;
+}
+
+.guide-hero a:not(.btn) {
+  color: #e8ddf5;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.guide-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.guide-content h1,
+.guide-content h2,
+.guide-content h3,
+.guide-content h4 {
+  text-wrap: balance;
+}
+
+.guide-content p a:not(.btn),
+.guide-content li a:not(.btn) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.guide-content ul,
+.guide-content ol {
+  line-height: 1.7;
+}
+
+.guide-content li + li {
+  margin-top: 0.45rem;
+}
+
+.guide-slogan-box {
+  max-width: 720px;
+  margin: 0 auto 1.5rem;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  text-align: center;
+  overflow: hidden;
+}
