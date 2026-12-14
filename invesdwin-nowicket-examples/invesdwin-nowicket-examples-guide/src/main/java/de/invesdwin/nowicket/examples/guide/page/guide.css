@@ -1,10 +1,53 @@
+:root {
+  --bs-primary: #4b1d8c;
+  --bs-primary-rgb: 75, 29, 140;
+  --bs-link-color: #4b1d8c;
+  --bs-link-color-rgb: 75, 29, 140;
+  --bs-link-hover-color: #38136b;
+  --bs-body-bg: #f8f9fb;
+  --bs-body-color: #1c1926;
+  --bs-border-color: #e2e0eb;
+  --bs-border-radius: 4px;
+  --bs-border-radius-lg: 4px;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+}
+
+.navbar {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e2e0eb;
+}
+
+.navbar .navbar-brand {
+  font-weight: 700;
+  color: #4b1d8c;
+}
+
 .guide-hero {
-  background: radial-gradient(circle at 50% 0%, #240842 0%, #110022 72%);
+  background-color: #110022;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.22) 0%, transparent 65%),
+    radial-gradient(rgba(232, 221, 245, 0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
   color: #e8ddf5;
-  border-radius: 0.75rem;
-  padding: 3rem 1.75rem;
+  border-radius: 4px;
+  padding: 3.5rem 2rem;
   text-align: center;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
+}
+
+.guide-hero-eyebrow {
+  margin: 0 0 0.85rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #cbb7e6;
 }
 
 .guide-hero-brand {
@@ -17,7 +60,7 @@
 }
 
 .guide-hero-logo {
-  max-height: 52px;
+  max-height: 48px;
   width: auto;
   height: auto;
   display: block;
@@ -26,15 +69,15 @@
 .guide-hero-title {
   margin: 0;
   font-size: clamp(1.9rem, 4.5vw, 3rem);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.025em;
   color: #e8ddf5;
 }
 
 .guide-hero-lead {
-  max-width: 720px;
-  margin: 0 auto 1.5rem;
-  font-size: 1.05rem;
+  max-width: 700px;
+  margin: 0 auto 1.75rem;
+  font-size: 1.04rem;
   line-height: 1.65;
   color: #cbb7e6;
 }
@@ -42,6 +85,7 @@
 .guide-hero a:not(.btn) {
   color: #e8ddf5;
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
 }
 
@@ -52,11 +96,48 @@
   gap: 0.75rem;
 }
 
+.btn-guide-primary {
+  background-color: #7c3aed;
+  border-color: #7c3aed;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 3px;
+}
+
+.btn-guide-primary:hover {
+  background-color: #6d28d9;
+  border-color: #6d28d9;
+  color: #ffffff;
+}
+
+.btn-guide-secondary {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(232, 221, 245, 0.35);
+  color: #e8ddf5;
+  font-weight: 600;
+  border-radius: 3px;
+}
+
+.btn-guide-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.guide-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e0eb;
+  border-radius: 4px;
+  padding: 2rem 2.25rem;
+  margin-bottom: 2rem;
+}
+
 .guide-content h1,
 .guide-content h2,
 .guide-content h3,
 .guide-content h4 {
   text-wrap: balance;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 .guide-content p a:not(.btn),
@@ -79,9 +160,27 @@
   max-width: 720px;
   margin: 0 auto 1.5rem;
   background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 0.5rem;
+  border: 1px solid #e2e0eb;
+  border-radius: 4px;
   padding: 0.5rem;
   text-align: center;
   overflow: hidden;
+}
+
+.btn-primary {
+  background-color: #4b1d8c;
+  border-color: #4b1d8c;
+}
+
+.btn-primary:hover {
+  background-color: #38136b;
+  border-color: #38136b;
+}
+
+footer .card-footer,
+.card-footer.bg-light {
+  background-color: #ffffff !important;
+  border-top: 1px solid #e2e0eb;
+  color: #524d64;
+  padding: 1.5rem 1rem;
 }
