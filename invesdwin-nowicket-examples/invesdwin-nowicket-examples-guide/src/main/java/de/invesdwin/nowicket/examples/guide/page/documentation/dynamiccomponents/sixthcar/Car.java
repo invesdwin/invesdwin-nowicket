@@ -34,12 +34,11 @@ public class Car extends AValueObject {
     }
 
     public String getBrandTooltip() {
-        String message = "Popular Brands: ";
+        final StringBuilder message = new StringBuilder("Popular Brands: ");
         for (final CarBrand brand : CarBrand.values()) {
-            message += brand + ", ";
+            message.append(brand).append(", ");
         }
-        message = Strings.removeEnd(message, ", ");
-        return message;
+        return Strings.removeEnd(message.toString(), ", ");
     }
 
     public MotorState getState() {
