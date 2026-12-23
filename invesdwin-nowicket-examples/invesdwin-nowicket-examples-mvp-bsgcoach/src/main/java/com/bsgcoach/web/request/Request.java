@@ -127,7 +127,8 @@ public class Request extends AValueObject {
         if (!missingReportCsvs.isEmpty()) {
             final StringBuilder message = new StringBuilder(
                     "Please upload the following missing report csv files:<ul>");
-            for (final String csv : missingReportCsvs) {
+            for (int elementIndex = 0; elementIndex < missingReportCsvs.size(); elementIndex++) {
+                final String csv = missingReportCsvs.get(elementIndex);
                 message.append("<li>");
                 message.append(csv);
                 message.append("</li>");

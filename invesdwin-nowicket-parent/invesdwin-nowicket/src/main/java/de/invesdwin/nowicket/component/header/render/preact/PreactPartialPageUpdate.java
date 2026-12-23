@@ -138,7 +138,8 @@ public class PreactPartialPageUpdate {
         }
 
         // write components
-        for (final Component component : toBeWritten) {
+        for (int elementIndex = 0; elementIndex < toBeWritten.size(); elementIndex++) {
+            final Component component = toBeWritten.get(elementIndex);
             writeComponent(component.getAjaxRegionMarkupId(), component, encoding);
         }
     }
