@@ -40,7 +40,8 @@ public class ReusingDelegateColumn<T, S> extends DelegateColumn<T, S> {
 
         //fill from old items
         final Object newModelObject = rowModel.getObject();
-        for (final PopulatedItem<T> oldPopulatedItem : oldPopulatedItems) {
+        for (int elementIndex = 0; elementIndex < oldPopulatedItems.size(); elementIndex++) {
+            final PopulatedItem<T> oldPopulatedItem = oldPopulatedItems.get(elementIndex);
             final Object oldModelObject = oldPopulatedItem.getModel().getObject();
             if (Objects.equals(oldModelObject, newModelObject)) {
                 //update model object to detect changes

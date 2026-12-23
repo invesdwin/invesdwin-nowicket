@@ -45,7 +45,8 @@ public class ExampleThemeProvider extends DefaultThemeProvider {
         };
         final List<ITheme> sortedThemes = new ArrayList<ITheme>(themes.values());
         Collections.sort(sortedThemes, comparator);
-        for (final ITheme theme : sortedThemes) {
+        for (int elementIndex = 0; elementIndex < sortedThemes.size(); elementIndex++) {
+            final ITheme theme = sortedThemes.get(elementIndex);
             add(theme);
         }
     }
