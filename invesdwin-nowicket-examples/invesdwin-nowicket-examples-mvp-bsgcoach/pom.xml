@@ -190,6 +190,13 @@
 							<codeComplianceLevel>${java.version}</codeComplianceLevel>
 						</configuration>
 					</execution>
+					<execution>
+						<id>checkstyle-attest</id>
+						<phase>test</phase>
+						<goals>
+							<goal>checkstyle-attest</goal>
+						</goals>
+					</execution>
 				</executions>
 			</plugin>
 			<plugin>
@@ -311,6 +318,18 @@
 					<version>1.0.4</version>
 				</dependency>
 			</dependencies>
+			<executions>
+				<execution>
+					<id>checkstyle-check</id>
+					<phase>process-test-classes</phase>
+					<goals>
+						<goal>check</goal>
+					</goals>
+					<configuration>
+						<cacheFile>${project.build.directory}/checkstyle-cache-${maven.build.timestamp}.xml</cacheFile>
+					</configuration>
+				</execution>
+			</executions>
 			<configuration>
 				<configLocation>${basedir}/.settings/checkstyle.config.xml</configLocation>
 				<propertyExpansion>config_loc=${basedir}/.settings</propertyExpansion>
